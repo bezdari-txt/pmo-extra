@@ -1,0 +1,12 @@
+# llvm, already built: the file is made by pmo makebin from the recipe llvm
+name=llvm-bin
+version=23.1.0
+url=https://github.com/bezdari-txt/pmo-extra/releases/download/bin/llvm-23.1.0.pmo.tar.zst
+sha256=4448fe78c0d79a6e498eb572787d27d86f7acbad177ef36e8f59170c8e5e6bd0
+provides=llvm
+deps=(glibc gcc python libffi zlib zstd ncurses binutils)
+
+package() {
+  rm -rf .PMO
+  cp -a . "$PKGDIR"
+}
