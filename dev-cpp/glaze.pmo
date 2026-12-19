@@ -2,6 +2,7 @@
 name=glaze
 version=7.2.0
 url=https://github.com/stephenberry/glaze/archive/v$version/glaze-$version.tar.gz
+hold=7
 md5=d9e42d0fe10c93d867516a1f39cba549
 deps=(cmake ninja pkgconf)
 

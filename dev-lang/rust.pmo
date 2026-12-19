@@ -3,6 +3,7 @@
 name=rust
 version=1.100.0
 url=https://static.rust-lang.org/dist/2026-11-12/rustc-$version-x86_64-unknown-linux-gnu.tar.xz
+watch=https://github.com/rust-lang/rust
 sha256=f1d0b1dec81dab6f523cd098507763487b0d4bd7fd2c87582f154128719be03b
 deps=(glibc gcc curl ca-certificates)
 

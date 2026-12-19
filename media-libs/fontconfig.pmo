@@ -1,6 +1,7 @@
 name=fontconfig
 version=2.18.4
 url=https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/$version/fontconfig-$version.tar.xz
+watch=https://gitlab.freedesktop.org/fontconfig/fontconfig
 md5=cba860d64dd6a8c07f9480065f45aed6
 deps=(glibc freetype expat)
 
