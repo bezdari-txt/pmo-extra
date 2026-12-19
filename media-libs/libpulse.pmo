@@ -1,0 +1,17 @@
+# only the library of pulseaudio: firefox and most programs play sound through it.
+# the server is pipewire
+name=libpulse
+version=17.0
+url=https://www.freedesktop.org/software/pulseaudio/releases/pulseaudio-$version.tar.xz
+md5=c4a3596a26ff4b9dcd0c394dd1d4f8ee
+deps=(libsndfile glib dbus libx11 libxcb gettext meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D daemon=false -D client=true -D doxygen=false -D man=false -D tests=false -D database=simple \
+          -D systemd=disabled -D elogind=disabled -D bashcompletiondir=no -D zshcompletiondir=no
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

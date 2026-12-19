@@ -1,0 +1,12 @@
+# firmware of the sound chip in newer intel laptops (about 2019 and later). it is not a part of linux-firmware.
+# needed when dmesg says: sof-audio-pci ... firmware
+name=sof-firmware
+version=2026.09
+url=https://github.com/thesofproject/sof-bin/releases/download/v$version/sof-bin-$version.tar.gz
+sha256=fa36605af8f0e78c8cf39ede079306815fa6f29d47c2b7026753dcb2b14649d5
+deps=()
+
+package() {
+  mkdir -p "$PKGDIR"/usr/lib/firmware/intel
+  cp -a sof* "$PKGDIR"/usr/lib/firmware/intel/
+}

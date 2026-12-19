@@ -1,0 +1,17 @@
+name=libsndfile
+version=1.2.2
+url=https://github.com/libsndfile/libsndfile/releases/download/$version/libsndfile-$version.tar.xz
+md5=04e2e6f726da7c5dc87f8cf72f250d04
+deps=(glibc flac libogg libvorbis opus)
+
+prepare() {
+  # bool is a word of the C language now
+  sed -i '/typedef enum/,/bool ;/d' src/ALAC/alac_{en,de}coder.c
+}
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --docdir=/usr/share/doc/libsndfile-$version
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

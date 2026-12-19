@@ -1,0 +1,21 @@
+# sound and screen capture. started together with wireplumber by the command pipewire-session
+name=pipewire
+version=1.6.12
+url=https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/$version/pipewire-$version.tar.bz2
+md5=fdc5cedc3f90d3517eefd7ba56a162a9
+deps=(alsa-lib alsa-ucm-conf dbus glib libsndfile libpulse opus readline ncurses udev libx11 libxfixes meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D session-managers="[]" -D systemd-user-service=disabled -D libsystemd=disabled -D logind=disabled \
+          -D docs=disabled -D man=disabled -D tests=disabled -D examples=disabled -D installed_tests=disabled \
+          -D bluez5=disabled -D jack=disabled -D pipewire-jack=disabled -D gstreamer=disabled -D gstreamer-device-provider=disabled \
+          -D ffmpeg=disabled -D libcamera=disabled -D vulkan=disabled -D sdl2=disabled -D roc=disabled -D avahi=disabled \
+          -D echo-cancel-webrtc=disabled -D libusb=disabled -D lv2=disabled -D libffado=disabled -D libmysofa=disabled \
+          -D ebur128=disabled -D fftw=disabled -D onnxruntime=disabled -D snap=disabled -D flatpak=disabled -D libcanberra=disabled \
+          -D selinux=disabled -D rlimits-install=false -D legacy-rtkit=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

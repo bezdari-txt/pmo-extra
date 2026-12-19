@@ -1,0 +1,31 @@
+# decides where the sound of pipewire goes
+name=wireplumber
+version=0.5.21
+url=https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/$version/wireplumber-$version.tar.bz2
+md5=dfd8407b9ac88399b96bb7cdf25f5cec
+deps=(pipewire glib lua meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D system-lua=true -D elogind=disabled -D systemd=disabled -D systemd-user-service=false \
+          -D introspection=disabled -D doc=disabled -D tests=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+  # without systemd somebody has to start the three of them
+  cat > "$PKGDIR"/usr/bin/pipewire-session << "EOF"
+#!/bin/bash
+# starts the sound for this session. hyprland: exec-once = pipewire-session
+: "${XDG_RUNTIME_DIR:?is not set}"
+exec 9> "$XDG_RUNTIME_DIR/pipewire-session.lock"
+flock -n 9 || { echo "already running"; exit 0; }
+trap 'kill $(jobs -p) 2>/dev/null' EXIT
+pipewire 9>&- &
+for (( i = 0; i < 50; i++ )); do [[ -S $XDG_RUNTIME_DIR/pipewire-0 ]] && break; sleep 0.1; done
+wireplumber 9>&- &
+pipewire-pulse 9>&- &
+wait -n
+EOF
+  chmod 755 "$PKGDIR"/usr/bin/pipewire-session
+}

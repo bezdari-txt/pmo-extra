@@ -1,0 +1,14 @@
+name=flac
+version=1.5.0
+url=https://github.com/xiph/flac/releases/download/$version/flac-$version.tar.xz
+md5=0bb45bcf74338b00efeec121fff27367
+deps=(glibc libogg)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+              --disable-thorough-tests --docdir=/usr/share/doc/flac-$version
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}
