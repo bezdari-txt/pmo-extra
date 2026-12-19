@@ -1,8 +1,8 @@
 # the PMO Linux logo for fastfetch. your own ~/.config/fastfetch/config.jsonc wins over it
 name=pmo-fastfetch
-version=1
+version=2
 url=file:///var/db/pmo/recipes/repos/pmo-extra/files/pmo-fastfetch-$version.tar.gz
-sha256=3b618f7540c2d8a6174c0743259ddb82540f4e3fe520d5791f70a18b7d0ec7f1
+sha256=9cc04fe25d32e96391e4ff13178b4b3fd93617cf380063817cdb907492585c4e
 deps=(fastfetch pmo-release)
 
 package() {
