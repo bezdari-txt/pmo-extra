@@ -1,0 +1,15 @@
+name=libxml2
+version=2.15.4
+url=https://download.gnome.org/sources/libxml2/2.15/libxml2-$version.tar.xz
+md5=9f5edcbe69198835cb45b4fb2a6d761b
+deps=(glibc zlib readline meson ninja)
+
+prepare() { sed -i "/'git'/,+3d" meson.build; }
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D history=enabled -D icu=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+  sed "s/--static/--shared/" -i "$PKGDIR"/usr/bin/xml2-config
+}

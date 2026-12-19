@@ -1,0 +1,15 @@
+# hyprland wants version 7, newer ones are not accepted
+name=glaze
+version=7.2.0
+url=https://github.com/stephenberry/glaze/archive/v$version/glaze-$version.tar.gz
+md5=d9e42d0fe10c93d867516a1f39cba549
+deps=(cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D glaze_DEVELOPER_MODE=OFF -D BUILD_TESTING=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

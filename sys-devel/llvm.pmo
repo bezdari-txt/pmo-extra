@@ -1,0 +1,41 @@
+# LLVM and clang. Mesa needs them to build the Intel driver. takes hours and about 5 GB in /tmp
+name=llvm
+version=23.1.0
+url=https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/llvm-project-$version.src.tar.xz
+md5=3159f9d5d76f74e54e083582d660b08d
+deps=(glibc gcc cmake ninja python libffi zlib zstd ncurses binutils)
+
+prepare() {
+  grep -rl '#!.*python$' | xargs sed -i '1s/python$/python3/'
+  sed 's/utility/tool/' -i llvm/utils/FileCheck/CMakeLists.txt
+}
+build() {
+  mkdir -v llvm/build
+  cd llvm/build
+  # one linker at a time: each needs gigabytes of RAM
+  # only the code generator of this machine. for an AMD video card add ;AMDGPU to the targets
+  CC=gcc CXX=g++ \
+  cmake -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_SKIP_INSTALL_RPATH=ON \
+        -D CMAKE_BUILD_TYPE=Release \
+        -D LLVM_ENABLE_FFI=ON \
+        -D LLVM_BUILD_LLVM_DYLIB=ON \
+        -D LLVM_LINK_LLVM_DYLIB=ON \
+        -D LLVM_ENABLE_RTTI=ON \
+        -D LLVM_TARGETS_TO_BUILD=host \
+        -D LLVM_ENABLE_PROJECTS=clang \
+        -D LLVM_ENABLE_RUNTIMES=compiler-rt \
+        -D LLVM_BINUTILS_INCDIR=/usr/include \
+        -D LLVM_INCLUDE_BENCHMARKS=OFF \
+        -D LLVM_INCLUDE_TESTS=OFF \
+        -D LLVM_PARALLEL_LINK_JOBS=1 \
+        -D CLANG_DEFAULT_PIE_ON_LINUX=ON \
+        -D CLANG_CONFIG_FILE_SYSTEM_DIR=/etc/clang \
+        -G Ninja ..
+  ninja
+}
+package() {
+  DESTDIR="$PKGDIR" ninja install
+  mkdir -pv "$PKGDIR"/etc/clang
+  for i in clang clang++; do echo -fstack-protector-strong > "$PKGDIR"/etc/clang/$i.cfg; done
+}

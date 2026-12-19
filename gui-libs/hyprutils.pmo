@@ -1,0 +1,14 @@
+name=hyprutils
+version=0.14.5
+url=https://github.com/hyprwm/hyprutils/archive/v$version/hyprutils-$version.tar.gz
+md5=09f1bb6397d76d3ff7f8fa8beeac5bbb
+deps=(glibc pixman cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D BUILD_TESTING=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

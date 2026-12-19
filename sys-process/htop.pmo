@@ -1,0 +1,13 @@
+name=htop
+version=3.5.3
+url=https://github.com/htop-dev/htop/releases/download/$version/htop-$version.tar.xz
+md5=587f0d8ca67592ca199abef235dadb68
+deps=(glibc ncurses)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

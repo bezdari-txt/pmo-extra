@@ -1,0 +1,13 @@
+name=libei
+version=1.6.0
+url=https://gitlab.freedesktop.org/libinput/libei/-/archive/$version/libei-$version.tar.bz2
+md5=08186470213bdba5a4e58d322368f31d
+deps=(glibc libevdev libxkbcommon jinja2 meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D tests=disabled -D liboeffis=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

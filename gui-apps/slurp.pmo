@@ -1,0 +1,13 @@
+name=slurp
+version=1.5.0
+url=https://github.com/emersion/slurp/archive/v$version/slurp-$version.tar.gz
+md5=d11a1cc295109015c59dedc8332997b8
+deps=(glibc cairo libxkbcommon wayland wayland-protocols meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D man-pages=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

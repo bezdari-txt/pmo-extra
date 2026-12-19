@@ -1,0 +1,15 @@
+name=libzip
+version=1.12.1
+url=https://github.com/nih-at/libzip/releases/download/v$version/libzip-$version.tar.xz
+md5=646966583f0716283b3c789c15cce578
+deps=(glibc zlib bzip2 xz zstd openssl cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON \
+        -D BUILD_REGRESS=OFF -D BUILD_EXAMPLES=OFF -D BUILD_DOC=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

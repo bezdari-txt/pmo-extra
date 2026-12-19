@@ -1,0 +1,13 @@
+name=libxrandr
+version=1.5.5
+url=https://www.x.org/pub/individual/lib/libXrandr-$version.tar.xz
+md5=b550dfa388292a821aecdd52acecc94c
+deps=(libxext libxrender)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --docdir=/usr/share/doc/libxrandr-$version
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

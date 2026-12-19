@@ -1,0 +1,14 @@
+name=pugixml
+version=1.16
+url=https://github.com/zeux/pugixml/releases/download/v$version/pugixml-$version.tar.gz
+md5=bc9137436f60e046b590c4c1c4c220d0
+deps=(glibc cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D BUILD_SHARED_LIBS=ON
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

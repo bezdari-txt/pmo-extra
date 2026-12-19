@@ -1,0 +1,13 @@
+name=libxrender
+version=0.9.13
+url=https://www.x.org/pub/individual/lib/libXrender-$version.tar.xz
+md5=607e3c167ea551aa922cfac9e2e4fe2b
+deps=(libx11)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --docdir=/usr/share/doc/libxrender-$version
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

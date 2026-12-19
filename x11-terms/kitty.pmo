@@ -1,0 +1,17 @@
+# the authors' ready-made build, with its own copies of most libraries: building it needs go
+name=kitty
+version=0.51.1
+url=https://github.com/kovidgoyal/kitty/releases/download/v$version/kitty-$version-x86_64.txz
+md5=dd52eed4949657db33b8af04e6805856
+deps=(glibc mesa fontconfig dejavu dbus libx11 libxcb libxcursor util-linux)
+
+package() {
+  # the archive has no top-level directory of its own
+  mkdir -p "$PKGDIR"/opt/kitty "$PKGDIR"/usr/share/{applications,terminfo/x}
+  cp -a bin lib share "$PKGDIR"/opt/kitty/
+  ln -s /opt/kitty/bin/kitty  "$PKGDIR"/usr/bin/kitty
+  ln -s /opt/kitty/bin/kitten "$PKGDIR"/usr/bin/kitten
+  cp -v share/applications/*.desktop "$PKGDIR"/usr/share/applications/
+  cp -r share/icons "$PKGDIR"/usr/share/
+  cp -v "$(find . -name xterm-kitty | head -1)" "$PKGDIR"/usr/share/terminfo/x/
+}

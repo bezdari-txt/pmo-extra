@@ -1,0 +1,29 @@
+# the official ready-made compiler: building rust takes longer than llvm.
+# the checksums are the ones the rust project itself builds with (src/stage0 in its repository)
+name=rust
+version=1.100.0
+url=https://static.rust-lang.org/dist/2026-11-12/rustc-$version-x86_64-unknown-linux-gnu.tar.xz
+sha256=f1d0b1dec81dab6f523cd098507763487b0d4bd7fd2c87582f154128719be03b
+deps=(glibc gcc curl ca-certificates)
+
+prepare() {
+  local f sum
+  while read -r f sum; do
+    f=$f-$version-x86_64-unknown-linux-gnu.tar.xz
+    curl -fL --retry 3 -o "../$f" "https://static.rust-lang.org/dist/2026-11-12/$f"
+    echo "$sum  ../$f" | sha256sum -c -
+    tar -xf "../$f" -C ..
+  done << "EOF"
+rust-std 4591b6486594ded52ecd6135db95bf9355bbd3ca7a380888b141528bbcf9a5d4
+cargo 7e29ce07d7c6e92d1826870575ba27d57fff6cb3e754aa57d99099cb88fab35d
+EOF
+}
+package() {
+  local d
+  for d in rustc rust-std cargo; do
+    bash "../$d-$version-x86_64-unknown-linux-gnu/install.sh" --prefix=/usr --sysconfdir=/etc \
+         --destdir="$PKGDIR" --disable-ldconfig
+  done
+  # for the installer's own uninstall script, pmo does that
+  rm -rf "$PKGDIR"/usr/lib/rustlib/{components,install.log,uninstall.sh,rust-installer-version,manifest-*}
+}

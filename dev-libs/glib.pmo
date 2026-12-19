@@ -1,0 +1,14 @@
+name=glib
+version=2.90.2
+url=https://download.gnome.org/sources/glib/2.90/glib-$version.tar.xz
+md5=3f88f0e8f8d968054df634a0962355e0
+deps=(glibc pcre libffi zlib util-linux libelf packaging gettext meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+        -D introspection=disabled -D glib_debug=disabled -D man-pages=disabled -D sysprof=disabled -D tests=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

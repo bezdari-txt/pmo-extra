@@ -1,0 +1,13 @@
+name=libxcb
+version=1.17.0
+url=https://www.x.org/pub/individual/lib/libxcb-$version.tar.xz
+md5=96565523e9f9b701fcb35d31f1d4086e
+deps=(glibc libxau libxdmcp xcb-proto)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --without-doxygen --docdir=/usr/share/doc/libxcb-$version
+  LC_ALL=en_US.UTF-8 make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

@@ -1,0 +1,13 @@
+name=tomlplusplus
+version=3.5.1
+url=https://github.com/marzer/tomlplusplus/archive/v$version/tomlplusplus-$version.tar.gz
+md5=b0b40c94ec1771b1fab807471a5b58bc
+deps=(glibc meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

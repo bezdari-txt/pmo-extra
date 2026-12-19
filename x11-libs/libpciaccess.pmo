@@ -1,0 +1,13 @@
+name=libpciaccess
+version=0.19.1
+url=https://www.x.org/pub/individual/lib/libpciaccess-$version.tar.xz
+md5=e9384702f6b0f25820523d6c88240177
+deps=(glibc zlib meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

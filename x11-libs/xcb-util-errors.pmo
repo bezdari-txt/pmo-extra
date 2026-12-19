@@ -1,0 +1,13 @@
+name=xcb-util-errors
+version=1.0.1
+url=https://www.x.org/pub/individual/lib/xcb-util-errors-$version.tar.xz
+md5=322cf9df283625223933ffcecb4a1cca
+deps=(glibc libxcb xcb-proto)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

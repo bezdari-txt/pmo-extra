@@ -1,0 +1,13 @@
+name=libxkbfile
+version=1.2.0
+url=https://www.x.org/pub/individual/lib/libxkbfile-$version.tar.xz
+md5=fa0faa5b6a8e726186c535d73712ccea
+deps=(libx11 meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

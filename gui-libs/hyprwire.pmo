@@ -1,0 +1,14 @@
+name=hyprwire
+version=0.3.1
+url=https://github.com/hyprwm/hyprwire/archive/v$version/hyprwire-$version.tar.gz
+md5=380aeeb733bd6f992c3482217683a4a9
+deps=(glibc hyprutils libffi pugixml cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D BUILD_TESTING=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

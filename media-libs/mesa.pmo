@@ -1,0 +1,24 @@
+# OpenGL and Vulkan for Intel, AMD, old NVIDIA (nouveau) and virtual machines.
+# llvmpipe: drawing on the processor, when there is no driver for the card.
+# AMD works with its own compiler (ACO), so llvm doesn't have to know AMD processors
+name=mesa
+version=26.2.7
+url=https://mesa.freedesktop.org/archive/mesa-$version.tar.xz
+md5=5e75712888682520864a443a3bf7b28d
+deps=(glibc expat libelf zlib zstd libdrm wayland wayland-protocols libxcb libx11 libxext libxfixes libxrandr libxxf86vm libxshmfence xcb-util-keysyms llvm spirv-tools spirv-llvm-translator glslang mako pyyaml packaging flex bison meson ninja)
+
+prepare() {
+  # with amd-use-llvm=false it still asks llvm for the AMD part
+  sed -i 's/^if with_amd_vk or with_gallium_radeonsi$/if (with_amd_vk or with_gallium_radeonsi) and amd_with_llvm/' meson.build
+}
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+        -D platforms=x11,wayland -D amd-use-llvm=false \
+        -D gallium-drivers=iris,crocus,i915,radeonsi,r600,r300,nouveau,virgl,svga,llvmpipe \
+        -D vulkan-drivers=intel,intel_hasvk,amd,virtio \
+        -D video-codecs=all -D valgrind=disabled -D libunwind=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

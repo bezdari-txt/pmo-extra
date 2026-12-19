@@ -1,0 +1,11 @@
+name=libyaml
+version=0.2.7
+url=https://github.com/yaml/libyaml/releases/download/$version/yaml-$version.tar.gz
+md5=4ac4b82af03bd55052643ecc7685229a
+deps=(glibc)
+
+build() {
+  ./configure --prefix=/usr --disable-static
+  make
+}
+package() { make DESTDIR="$PKGDIR" install; }

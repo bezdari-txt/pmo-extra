@@ -1,0 +1,8 @@
+name=mako
+version=1.4.3
+url=https://files.pythonhosted.org/packages/5a/09/e07c4b5579a79f4b16f8d4f29f6c54514ac787c4ad506b8c4f28a0e6b0bf/mako-$version.tar.gz
+sha256=cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a
+deps=(python setuptools wheel markupsafe)
+
+build() { pip3 wheel -w dist --no-build-isolation --no-deps --no-cache-dir $PWD; }
+package() { pip3 install --ignore-installed --no-deps --root="$PKGDIR" --no-index --find-links dist Mako; }

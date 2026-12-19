@@ -1,0 +1,12 @@
+name=hwdata
+version=0.414
+url=https://github.com/vcrhonek/hwdata/archive/v$version/hwdata-$version.tar.gz
+md5=a5e920fc18c32c064f395176ef6c5075
+deps=()
+
+build() {
+  ./configure --prefix=/usr --disable-blacklist
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

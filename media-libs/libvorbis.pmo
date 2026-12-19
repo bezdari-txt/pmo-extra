@@ -1,0 +1,13 @@
+name=libvorbis
+version=1.3.7
+url=https://downloads.xiph.org/releases/vorbis/libvorbis-$version.tar.xz
+md5=50902641d358135f06a8392e61c9ac77
+deps=(glibc libogg)
+
+build() {
+  ./configure --prefix=/usr --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

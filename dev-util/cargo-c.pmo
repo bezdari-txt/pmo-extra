@@ -1,0 +1,10 @@
+# ready-made static programs from the authors, needed only to build librsvg
+name=cargo-c
+version=0.10.28
+url=https://github.com/lu-zero/cargo-c/releases/download/v$version/cargo-c-x86_64-unknown-linux-musl.tar.gz
+md5=7f9f3740177d143d048691b5714d2c8b
+deps=(rust)
+
+package() {
+  install -vm755 cargo-{capi,cbuild,cinstall,ctest} "$PKGDIR"/usr/bin/
+}

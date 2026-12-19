@@ -1,0 +1,14 @@
+# screenshots. a part of the screen: grim -g "$(slurp)" file.png
+name=grim
+version=1.4.0
+url=https://github.com/emersion/grim/archive/v$version/grim-$version.tar.gz
+md5=003f029dd7b6ce5c994ed19ce46b82a3
+deps=(glibc pixman libpng libjpeg-turbo wayland wayland-protocols meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D jpeg=enabled -D man-pages=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

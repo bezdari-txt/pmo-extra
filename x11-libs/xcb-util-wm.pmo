@@ -1,0 +1,13 @@
+name=xcb-util-wm
+version=0.4.2
+url=https://www.x.org/pub/individual/lib/xcb-util-wm-$version.tar.xz
+md5=581b3a092e3c0c1b4de6416d90b969c3
+deps=(glibc libxcb)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

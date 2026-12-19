@@ -1,0 +1,14 @@
+name=pango
+version=1.59.0
+url=https://download.gnome.org/sources/pango/1.59/pango-$version.tar.xz
+md5=bfac28b8e3459325aa3224c4d2387855
+deps=(glibc fontconfig freetype harfbuzz fribidi glib cairo meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback \
+        -D introspection=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

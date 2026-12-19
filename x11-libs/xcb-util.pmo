@@ -1,0 +1,13 @@
+name=xcb-util
+version=0.4.1
+url=https://xcb.freedesktop.org/dist/xcb-util-$version.tar.xz
+md5=34d749eab0fd0ffd519ac64798d79847
+deps=(glibc libxcb)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

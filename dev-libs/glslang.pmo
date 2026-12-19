@@ -1,0 +1,12 @@
+name=glslang
+version=16.7.0
+url=https://github.com/KhronosGroup/glslang/archive/$version/glslang-$version.tar.gz
+md5=7beab740fa6f502d5d367f49b009e1c9
+deps=(glibc cmake ninja python spirv-tools)
+
+build() {
+  cmake -B build -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+        -D ALLOW_EXTERNAL_SPIRV_TOOLS=ON -D BUILD_SHARED_LIBS=ON -D GLSLANG_TESTS=OFF -G Ninja
+  ninja -C build
+}
+package() { DESTDIR="$PKGDIR" ninja -C build install; }

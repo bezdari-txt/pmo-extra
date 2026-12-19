@@ -1,0 +1,13 @@
+name=cairo
+version=1.18.6
+url=https://www.cairographics.org/releases/cairo-$version.tar.xz
+md5=af2d9ffd0d6dbf41578c71e58e26a3aa
+deps=(glibc libpng pixman fontconfig freetype glib libxext libxrender libxcb meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D tests=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

@@ -1,0 +1,13 @@
+name=libevdev
+version=1.14.0
+url=https://www.freedesktop.org/software/libevdev/libevdev-$version.tar.xz
+md5=f539d2d3809adff4dfe6b361776922be
+deps=(glibc meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D documentation=disabled -D tests=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

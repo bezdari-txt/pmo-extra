@@ -1,0 +1,14 @@
+# wl-copy and wl-paste
+name=wl-clipboard
+version=2.3.0
+url=https://github.com/bugaevc/wl-clipboard/archive/v$version/wl-clipboard-$version.tar.gz
+md5=e2843cdf057bd447b6a84df23eb797ef
+deps=(glibc wayland wayland-protocols meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

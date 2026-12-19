@@ -1,0 +1,13 @@
+# screen brightness: brightnessctl set 50%. works for the group video after a reboot
+name=brightnessctl
+version=0.5.1
+url=https://github.com/Hummer12007/brightnessctl/archive/$version/brightnessctl-$version.tar.gz
+md5=f65719e7e9070f212dd4e1162d5d6412
+deps=(glibc udev)
+
+build() {
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" UDEVDIR=/usr/lib/udev/rules.d install
+}

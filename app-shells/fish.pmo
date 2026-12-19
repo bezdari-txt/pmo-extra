@@ -1,0 +1,21 @@
+# to make it your shell: chsh -s /usr/bin/fish
+name=fish
+version=4.9.3
+url=https://github.com/fish-shell/fish-shell/releases/download/$version/fish-$version.tar.xz
+md5=08bca01156e4c10ad39aa2e0412a5c35
+deps=(glibc rust pcre gettext ca-certificates cmake ninja pkgconf)
+
+prepare() {
+  export CARGO_HOME=$PWD/cargo-home
+}
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D CMAKE_INSTALL_SYSCONFDIR=/etc
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}
+post_install() {
+  grep -qx /usr/bin/fish /etc/shells || echo /usr/bin/fish >> /etc/shells
+}

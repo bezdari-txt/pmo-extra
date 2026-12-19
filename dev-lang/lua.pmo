@@ -1,0 +1,30 @@
+name=lua
+version=5.5.1
+url=https://www.lua.org/ftp/lua-$version.tar.gz
+md5=30bd062a4d911c2d2df6cc518eabec37
+deps=(glibc)
+
+build() {
+  make linux MYCFLAGS=-fPIC
+  gcc -shared -Wl,-soname,liblua.so.5.5 -o src/liblua.so.$version \
+      -Wl,--whole-archive src/liblua.a -Wl,--no-whole-archive -lm -ldl
+  cat > lua.pc << END
+prefix=/usr
+libdir=\${prefix}/lib
+includedir=\${prefix}/include
+
+Name: Lua
+Description: An Extensible Extension Language
+Version: $version
+Libs: -L\${libdir} -llua -lm -ldl
+Cflags: -I\${includedir}
+END
+}
+package() {
+  make INSTALL_TOP="$PKGDIR"/usr INSTALL_MAN="$PKGDIR"/usr/share/man/man1 install
+  rm -v "$PKGDIR"/usr/lib/liblua.a
+  install -vm755 src/liblua.so.$version "$PKGDIR"/usr/lib/
+  ln -s liblua.so.$version "$PKGDIR"/usr/lib/liblua.so.5.5
+  ln -s liblua.so.5.5 "$PKGDIR"/usr/lib/liblua.so
+  install -vDm644 lua.pc "$PKGDIR"/usr/lib/pkgconfig/lua.pc
+}

@@ -1,0 +1,13 @@
+name=xtrans
+version=1.6.0
+url=https://www.x.org/pub/individual/lib/xtrans-$version.tar.xz
+md5=6ad67d4858814ac24e618b8072900664
+deps=(xorgproto)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --docdir=/usr/share/doc/xtrans-$version
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

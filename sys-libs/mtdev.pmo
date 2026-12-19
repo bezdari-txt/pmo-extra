@@ -1,0 +1,13 @@
+name=mtdev
+version=1.1.7
+url=https://bitmath.org/code/mtdev/mtdev-$version.tar.bz2
+md5=483ed7fdf7c1e7b7375c05a62848cce7
+deps=(glibc)
+
+build() {
+  ./configure --prefix=/usr --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

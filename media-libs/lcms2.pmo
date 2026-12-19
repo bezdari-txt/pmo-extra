@@ -1,0 +1,13 @@
+name=lcms2
+version=2.20
+url=https://github.com/mm2/Little-CMS/releases/download/lcms$version/lcms2-$version.tar.gz
+md5=a7030a392d78b860d81f86759d605dad
+deps=(glibc meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

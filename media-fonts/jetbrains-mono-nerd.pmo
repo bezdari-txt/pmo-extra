@@ -1,0 +1,10 @@
+name=jetbrains-mono-nerd
+version=3.5.1
+url=https://github.com/ryanoasis/nerd-fonts/releases/download/v$version/JetBrainsMono.tar.xz
+md5=11d2495dee68ca05bd1d0ca33eddabfa
+deps=(fontconfig)
+
+package() {
+  install -vDm644 -t "$PKGDIR"/usr/share/fonts/jetbrains-mono-nerd JetBrainsMonoNerdFont-*.ttf
+}
+post_install() { fc-cache -f; }

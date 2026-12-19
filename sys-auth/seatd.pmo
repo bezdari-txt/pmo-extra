@@ -1,0 +1,29 @@
+# gives the screen, keyboard and mouse to the compositor without root. users must be in the group video
+name=seatd
+version=0.9.3
+url=https://github.com/kennylevinsen/seatd/archive/$version/seatd-$version.tar.gz
+md5=c1cc200188d31214b88af015b1f19f7b
+deps=(glibc meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+        -D libseat-logind=disabled -D libseat-seatd=enabled -D server=enabled -D man-pages=disabled -D werror=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+  mkdir -p "$PKGDIR"/etc/init.d
+  cat > "$PKGDIR"/etc/init.d/seatd << "EOF"
+#!/sbin/openrc-run
+description="seat management: access to the screen and input devices"
+supervisor=supervise-daemon
+command="/usr/bin/seatd"
+command_args="-g video"
+
+depend() {
+  need localmount
+  after udev-settle udev-trigger
+}
+EOF
+  chmod 755 "$PKGDIR"/etc/init.d/seatd
+}

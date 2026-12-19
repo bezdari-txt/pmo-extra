@@ -1,0 +1,19 @@
+# downloads rust libraries while building, their checksums are in its Cargo.lock
+name=librsvg
+version=2.63.5
+url=https://download.gnome.org/sources/librsvg/2.63/librsvg-$version.tar.xz
+md5=80c6e16ec05cb7af30b99aff1d1e471a
+deps=(glibc cairo pango glib libxml2 freetype rust cargo-c meson ninja ca-certificates)
+
+prepare() {
+  export CARGO_HOME=$PWD/cargo-home
+}
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+        -D introspection=disabled -D vala=disabled -D docs=disabled -D tests=false \
+        -D pixbuf=disabled -D pixbuf-loader=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

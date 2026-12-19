@@ -1,0 +1,13 @@
+name=wayland
+version=1.26.0
+url=https://gitlab.freedesktop.org/wayland/wayland/-/releases/$version/downloads/wayland-$version.tar.xz
+md5=64c593ccf6820635765a952ec5f34fbb
+deps=(glibc expat libffi libxml2 meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D documentation=false -D tests=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

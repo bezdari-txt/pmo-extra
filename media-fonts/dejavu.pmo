@@ -1,0 +1,11 @@
+# a basic font with russian letters: without any font programs show empty boxes
+name=dejavu
+version=2.37
+url=https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-$version.tar.bz2
+md5=d0efec10b9f110a32e9b8f796e21782c
+deps=(fontconfig)
+
+package() {
+  install -vDm644 -t "$PKGDIR"/usr/share/fonts/dejavu ttf/*.ttf
+}
+post_install() { fc-cache -f; }

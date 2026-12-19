@@ -1,0 +1,14 @@
+name=hyprland-protocols
+version=0.8.0
+url=https://github.com/hyprwm/hyprland-protocols/archive/v$version/hyprland-protocols-$version.tar.gz
+md5=2a483ee9a73013f57e870bdc4ab4c1f7
+deps=(cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

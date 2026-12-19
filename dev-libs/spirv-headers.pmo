@@ -1,0 +1,11 @@
+name=spirv-headers
+version=1.4.370.0
+url=https://github.com/KhronosGroup/SPIRV-Headers/archive/vulkan-sdk-$version/SPIRV-Headers-vulkan-sdk-$version.tar.gz
+md5=fa111c4689ee8b9a5d288615eb46f0eb
+deps=(cmake ninja)
+
+build() {
+  cmake -B build -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release  -G Ninja
+  ninja -C build
+}
+package() { DESTDIR="$PKGDIR" ninja -C build install; }

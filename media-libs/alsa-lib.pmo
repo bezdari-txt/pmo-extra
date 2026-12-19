@@ -1,0 +1,13 @@
+name=alsa-lib
+version=1.2.16.1
+url=https://www.alsa-project.org/files/pub/lib/alsa-lib-$version.tar.bz2
+md5=c14c9f94f78f76924c13668954997a33
+deps=(glibc)
+
+build() {
+  ./configure --prefix=/usr
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

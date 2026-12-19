@@ -1,0 +1,8 @@
+name=pyyaml
+version=6.0.5
+url=https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-$version.tar.gz
+sha256=0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4
+deps=(python setuptools wheel cython libyaml)
+
+build() { pip3 wheel -w dist --no-build-isolation --no-deps --no-cache-dir $PWD; }
+package() { pip3 install --ignore-installed --no-deps --root="$PKGDIR" --no-index --find-links dist PyYAML; }

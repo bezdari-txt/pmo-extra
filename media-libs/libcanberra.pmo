@@ -1,0 +1,13 @@
+name=libcanberra
+version=0.30
+url=https://0pointer.de/lennart/projects/libcanberra/libcanberra-$version.tar.xz
+md5=34cb7e4430afaf6f447c4ebdb9b42072
+deps=(glibc alsa-lib libvorbis libtool)
+
+build() {
+  ./configure --prefix=/usr --disable-static --disable-oss --disable-gtk --disable-gtk3 --disable-gstreamer --disable-pulse
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" docdir=/usr/share/doc/libcanberra-$version install
+}

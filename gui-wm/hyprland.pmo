@@ -1,0 +1,15 @@
+name=hyprland
+version=0.57.2
+url=https://github.com/hyprwm/Hyprland/releases/download/v$version/source-v$version.tar.gz
+md5=d6f883bb7f78f58a82f6cf0675664b20
+deps=(glibc aquamarine hyprlang hyprcursor hyprutils hyprgraphics hyprwire hyprland-protocols hyprwayland-scanner glslang glaze libxkbcommon util-linux wayland wayland-protocols cairo pango pixman libxcursor libdrm libinput libei mesa glib re2 muparser lcms2 libcanberra lua readline tomlplusplus libxcb xcb-util-wm xcb-util-errors python cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON \
+        -D NO_SYSTEMD=ON -D BUILD_TESTING=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

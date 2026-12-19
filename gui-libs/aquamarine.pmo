@@ -1,0 +1,14 @@
+name=aquamarine
+version=0.16.0
+url=https://github.com/hyprwm/aquamarine/archive/v$version/aquamarine-$version.tar.gz
+md5=c95d640fc3a0d0d5c297622b9a765c94
+deps=(glibc hyprutils hyprwayland-scanner seatd libinput wayland wayland-protocols pixman libdrm mesa udev libdisplay-info hwdata cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D BUILD_TESTING=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

@@ -1,0 +1,13 @@
+name=libxkbcommon
+version=1.13.2
+url=https://github.com/lfs-book/libxkbcommon/archive/v$version/libxkbcommon-$version.tar.gz
+md5=07f838f575d62c267cfc53eaf5ee739b
+deps=(glibc xkeyboard-config libxcb libxml2 wayland wayland-protocols bison meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D enable-docs=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

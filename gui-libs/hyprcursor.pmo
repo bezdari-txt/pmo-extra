@@ -1,0 +1,14 @@
+name=hyprcursor
+version=0.1.14
+url=https://github.com/hyprwm/hyprcursor/archive/v$version/hyprcursor-$version.tar.gz
+md5=3627b3ecb34c547c1dd8a12b032fda77
+deps=(glibc hyprlang libzip cairo librsvg tomlplusplus cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D BUILD_TESTING=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

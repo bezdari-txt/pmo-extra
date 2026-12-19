@@ -1,0 +1,16 @@
+# bsdtar, and unzip through bsdunzip: the old unzip is abandoned
+name=libarchive
+version=3.8.11
+url=https://github.com/libarchive/libarchive/releases/download/v$version/libarchive-$version.tar.xz
+md5=06cd808c8b79ec02fa580e305eede08f
+deps=(glibc zlib bzip2 xz zstd lz4 openssl acl cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D ENABLE_TEST=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+  ln -s bsdunzip "$PKGDIR"/usr/bin/unzip
+}

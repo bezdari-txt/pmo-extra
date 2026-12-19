@@ -1,0 +1,14 @@
+name=muparser
+version=2.3.5
+url=https://github.com/beltoforion/muparser/archive/v$version/muparser-$version.tar.gz
+md5=04d4224cb01712207b85af05a255b6fc
+deps=(glibc cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D ENABLE_SAMPLES=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

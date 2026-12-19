@@ -1,0 +1,13 @@
+name=xorgproto
+version=2026.1
+url=https://www.x.org/pub/individual/proto/xorgproto-$version.tar.xz
+md5=ea41cb4f114838a4a4923c395ddd12ad
+deps=(util-macros meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

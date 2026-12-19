@@ -1,0 +1,40 @@
+name=dbus
+version=1.16.6
+url=https://dbus.freedesktop.org/releases/dbus/dbus-$version.tar.xz
+md5=553556a7e0b083e61b98e4ae2d9ab051
+deps=(glibc expat libx11 meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release --wrap-mode=nofallback -D systemd=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+  if [ -d "$PKGDIR"/usr/share/doc/dbus ]; then mv "$PKGDIR"/usr/share/doc/dbus{,-$version}; fi
+  mkdir -p "$PKGDIR"/etc/init.d
+  cat > "$PKGDIR"/etc/init.d/dbus << "EOF"
+#!/sbin/openrc-run
+description="D-Bus system message bus"
+command="/usr/bin/dbus-daemon"
+command_args="--system --nofork --nopidfile"
+command_background="yes"
+pidfile="/run/dbus-openrc.pid"
+
+depend() {
+  need localmount
+  after bootmisc
+}
+
+start_pre() {
+  checkpath -d -m 0755 /run/dbus
+}
+EOF
+  chmod 755 "$PKGDIR"/etc/init.d/dbus
+}
+post_install() {
+  chown root:messagebus /usr/libexec/dbus-daemon-launch-helper
+  chmod 4750 /usr/libexec/dbus-daemon-launch-helper
+  mkdir -p /var/lib/dbus
+  dbus-uuidgen --ensure
+  ln -sf /var/lib/dbus/machine-id /etc/machine-id
+}

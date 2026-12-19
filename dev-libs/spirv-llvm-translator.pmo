@@ -1,0 +1,13 @@
+name=spirv-llvm-translator
+version=23.1.4
+url=https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/v$version/SPIRV-LLVM-Translator-$version.tar.gz
+md5=47b5d0d769039a5a3dc5e0f477b7eb16
+deps=(glibc cmake ninja libxml2 llvm spirv-headers spirv-tools)
+
+build() {
+  cmake -B build -D CMAKE_INSTALL_PREFIX=/usr -D CMAKE_BUILD_TYPE=Release \
+        -D BUILD_SHARED_LIBS=ON -D CMAKE_SKIP_INSTALL_RPATH=ON \
+        -D LLVM_EXTERNAL_SPIRV_HEADERS_SOURCE_DIR=/usr -G Ninja
+  ninja -C build
+}
+package() { DESTDIR="$PKGDIR" ninja -C build install; }

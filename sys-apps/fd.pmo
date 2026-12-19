@@ -1,0 +1,15 @@
+# simple and fast find: fd name
+name=fd
+version=10.5.2
+url=https://github.com/sharkdp/fd/archive/v$version/fd-$version.tar.gz
+md5=07d7a963f33952a2d4a5af6a0d5033ec
+deps=(glibc rust ca-certificates)
+
+build() {
+  export CARGO_HOME=$PWD/cargo-home
+  cargo build --release --locked
+}
+package() {
+  install -vDm755 target/release/fd "$PKGDIR"/usr/bin/fd
+  install -vDm644 doc/fd.1 "$PKGDIR"/usr/share/man/man1/fd.1
+}

@@ -1,0 +1,13 @@
+name=libxi
+version=1.8.4
+url=https://www.x.org/pub/individual/lib/libXi-$version.tar.xz
+md5=a3a7b2bb83b41ba278e5892a8352a469
+deps=(libxext libxfixes)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --docdir=/usr/share/doc/libxi-$version
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

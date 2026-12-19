@@ -1,0 +1,13 @@
+name=libdisplay-info
+version=0.4.0
+url=https://gitlab.freedesktop.org/emersion/libdisplay-info/-/releases/$version/downloads/libdisplay-info-$version.tar.xz
+md5=af9f07493bd5ff560a98b95ea4c5c129
+deps=(glibc hwdata meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

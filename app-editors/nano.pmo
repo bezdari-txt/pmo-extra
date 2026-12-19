@@ -1,0 +1,13 @@
+name=nano
+version=9.4
+url=https://www.nano-editor.org/dist/v9/nano-$version.tar.xz
+md5=c9f8c718c637a3219cbf5d3f5f47906d
+deps=(glibc ncurses file)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --enable-utf8 --docdir=/usr/share/doc/nano-$version
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

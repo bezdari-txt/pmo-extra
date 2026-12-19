@@ -1,0 +1,14 @@
+# fast search in files: rg word
+name=ripgrep
+version=16.0.0
+url=https://github.com/BurntSushi/ripgrep/archive/$version/ripgrep-$version.tar.gz
+md5=7638d41ae1a0a0e91a54e313d1412491
+deps=(glibc rust ca-certificates)
+
+build() {
+  export CARGO_HOME=$PWD/cargo-home
+  cargo build --release --locked
+}
+package() {
+  install -vDm755 target/release/rg "$PKGDIR"/usr/bin/rg
+}

@@ -1,0 +1,13 @@
+name=libpng
+version=1.6.59
+url=https://downloads.sourceforge.net/libpng/libpng-$version.tar.xz
+md5=fce35ac83494252c178249c3aad9621e
+deps=(glibc zlib)
+
+build() {
+  ./configure --prefix=/usr --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

@@ -1,0 +1,13 @@
+name=pixman
+version=0.46.4
+url=https://www.cairographics.org/releases/pixman-$version.tar.gz
+md5=c08173c8e1d2cc79428d931c13ffda59
+deps=(glibc meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D tests=disabled -D demos=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

@@ -1,0 +1,13 @@
+name=xkeyboard-config
+version=2.49
+url=https://anduin.linuxfromscratch.org/BLFS/xkeyboard/xkeyboard-config-$version.tar.xz
+md5=eaa1b03d47dcd512445adb695d8383b9
+deps=(gettext python meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

@@ -1,0 +1,13 @@
+name=libxcursor
+version=1.2.3
+url=https://www.x.org/pub/individual/lib/libXcursor-$version.tar.xz
+md5=5ce55e952ec2d84d9817169d5fdb7865
+deps=(libxrender libxfixes)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --docdir=/usr/share/doc/libxcursor-$version
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

@@ -1,0 +1,13 @@
+name=libx11
+version=1.8.14
+url=https://www.x.org/pub/individual/lib/libX11-$version.tar.xz
+md5=983a7eae45804428ff1667db62f00a32
+deps=(glibc xtrans libxcb xorgproto)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --docdir=/usr/share/doc/libx11-$version
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

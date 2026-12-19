@@ -1,0 +1,39 @@
+# the client works right away. the server is off until: rc-update add sshd default
+name=openssh
+version=10.6p2
+url=https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-$version.tar.gz
+md5=24fb1fb2c6ee537582c566dd9ed0e7cb
+deps=(glibc openssl zlib libxcrypt)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc/ssh --with-privsep-path=/var/lib/sshd \
+              --with-default-path=/usr/bin --with-superuser-path=/usr/sbin:/usr/bin --with-pid-dir=/run
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install-nokeys
+  install -vDm755 contrib/ssh-copy-id "$PKGDIR"/usr/bin/ssh-copy-id
+  sed -i 's/^#PermitRootLogin .*/PermitRootLogin no/' "$PKGDIR"/etc/ssh/sshd_config
+  mkdir -p "$PKGDIR"/etc/init.d
+  cat > "$PKGDIR"/etc/init.d/sshd << "EOF"
+#!/sbin/openrc-run
+description="OpenSSH server"
+command="/usr/sbin/sshd"
+pidfile="/run/sshd.pid"
+
+depend() {
+  use net logger
+  after bootmisc
+}
+
+start_pre() {
+  ssh-keygen -A && "$command" -t
+}
+EOF
+  chmod 755 "$PKGDIR"/etc/init.d/sshd
+}
+post_install() {
+  getent group sshd >/dev/null || groupadd -g 50 sshd
+  getent passwd sshd >/dev/null || useradd -c 'sshd PrivSep' -d /var/lib/sshd -g sshd -s /bin/false -u 50 sshd
+  install -m700 -o root -g root -d /var/lib/sshd
+}

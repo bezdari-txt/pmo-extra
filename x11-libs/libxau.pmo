@@ -1,0 +1,13 @@
+name=libxau
+version=1.0.12
+url=https://www.x.org/pub/individual/lib/libXau-$version.tar.xz
+md5=4c9f81acf00b62e5de56a912691bd737
+deps=(glibc xorgproto pkgconf)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

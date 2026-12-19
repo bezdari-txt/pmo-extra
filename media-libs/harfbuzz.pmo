@@ -1,0 +1,13 @@
+name=harfbuzz
+version=15.2.0
+url=https://github.com/harfbuzz/harfbuzz/releases/download/$version/harfbuzz-$version.tar.xz
+md5=d1db673e83e8b7e31f87e743b5eaa3eb
+deps=(glibc freetype glib graphite2 meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D graphite2=enabled -D tests=disabled -D docs=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

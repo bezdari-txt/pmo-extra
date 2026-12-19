@@ -1,0 +1,15 @@
+name=libjpeg-turbo
+version=3.2.2
+url=https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/$version/libjpeg-turbo-$version.tar.gz
+md5=90f923357bab2619987e42acbfbd7670
+deps=(glibc nasm cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON \
+        -D ENABLE_STATIC=FALSE -D CMAKE_INSTALL_DOCDIR=/usr/share/doc/libjpeg-turbo-$version
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

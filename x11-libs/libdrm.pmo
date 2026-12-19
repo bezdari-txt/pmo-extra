@@ -1,0 +1,14 @@
+name=libdrm
+version=2.4.134
+url=https://dri.freedesktop.org/libdrm/libdrm-$version.tar.xz
+md5=0e70607bb5c2f7ecbc411e6a2fab8b22
+deps=(glibc libpciaccess udev meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+        -D udev=true -D valgrind=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

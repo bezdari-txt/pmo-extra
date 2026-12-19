@@ -1,0 +1,10 @@
+name=noto-emoji
+version=2.051
+url=https://raw.githubusercontent.com/googlefonts/noto-emoji/v$version/fonts/NotoColorEmoji.ttf
+md5=46d5c51b979f91964c084f9ddd0af9fa
+deps=(fontconfig)
+
+package() {
+  install -vDm644 -t "$PKGDIR"/usr/share/fonts/noto-emoji NotoColorEmoji.ttf
+}
+post_install() { fc-cache -f; }
