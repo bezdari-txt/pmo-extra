@@ -1,7 +1,7 @@
 name=libxkbcommon
-version=1.13.2
+version=1.13.3
 url=https://github.com/lfs-book/libxkbcommon/archive/v$version/libxkbcommon-$version.tar.gz
-md5=07f838f575d62c267cfc53eaf5ee739b
+sha256=c9be662d07a8196fba4fe2353c6ff602f8f7b349484abb93fa8830ccaae9d4dc
 deps=(glibc xkeyboard-config libxcb libxml2 wayland wayland-protocols bison meson ninja)
 
 build() {

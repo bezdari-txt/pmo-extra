@@ -1,7 +1,7 @@
 name=libinput
-version=1.33.0
+version=1.33.1
 url=https://gitlab.freedesktop.org/libinput/libinput/-/archive/$version/libinput-$version.tar.gz
-md5=cef1fe022c99310d54db2fe1505737b2
+md5=7a1c103a760cc52cf4312f70cc4ddc46
 deps=(glibc libevdev mtdev udev meson ninja)
 
 build() {

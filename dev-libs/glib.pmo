@@ -1,7 +1,7 @@
 name=glib
-version=2.90.2
+version=2.90.3
 url=https://download.gnome.org/sources/glib/2.90/glib-$version.tar.xz
-md5=3f88f0e8f8d968054df634a0962355e0
+md5=1bd0604cdcda1e538768c6fca12aeff2
 deps=(glibc pcre libffi zlib util-linux libelf packaging gettext meson ninja)
 
 build() {
