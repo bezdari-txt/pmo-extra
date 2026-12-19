@@ -1,0 +1,13 @@
+name=xkbcomp
+version=1.5.0
+url=https://www.x.org/pub/individual/app/xkbcomp-$version.tar.xz
+sha256=2ac31f26600776db6d9cd79b3fcd272263faebac7eb85fb2f33c7141b8486060
+deps=(libx11 libxkbfile xkeyboard-config bison pkgconf)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

@@ -1,0 +1,16 @@
+# screen sharing and screenshots in hyprland
+name=xdg-desktop-portal-hyprland
+version=1.5.0
+url=https://github.com/hyprwm/xdg-desktop-portal-hyprland/archive/v$version/xdg-desktop-portal-hyprland-$version.tar.gz
+sha256=8f9eddad706b0bbca2dc24f9894e07969ec5aed163249d6eac3932cfaf38e6a9
+deps=(xdg-desktop-portal xdg-desktop-portal-gtk sdbus-cpp hyprtoolkit hyprlang hyprutils hyprland-protocols hyprwayland-scanner pipewire mesa libdrm util-linux wayland wayland-protocols cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D SYSTEMD_SERVICES=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+  rm -rf "$PKGDIR"/usr/lib/systemd
+}

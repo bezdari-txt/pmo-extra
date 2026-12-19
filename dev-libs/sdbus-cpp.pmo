@@ -1,0 +1,15 @@
+name=sdbus-cpp
+version=2.4.0
+url=https://github.com/Kistler-Group/sdbus-cpp/archive/v$version/sdbus-cpp-$version.tar.gz
+sha256=83aa631f6a51646ef3e7b12bb0d2705ae2059ae96c593d493621f27da46338ec
+deps=(basu cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON \
+        -D SDBUSCPP_SDBUS_LIB=basu -D SDBUSCPP_BUILD_DOCS=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

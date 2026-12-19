@@ -1,0 +1,14 @@
+name=gstreamer
+version=1.28.10
+url=https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-$version.tar.xz
+md5=bf7b75499f0114355a28d3434179a2c1
+deps=(glib flex bison gettext meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D introspection=disabled -D doc=disabled -D examples=disabled -D tests=disabled -D benchmarks=disabled -D ptp-helper=disabled -D bash-completion=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

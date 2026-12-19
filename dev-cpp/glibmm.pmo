@@ -1,0 +1,13 @@
+name=glibmm
+version=2.66.10
+url=https://download.gnome.org/sources/glibmm/2.66/glibmm-$version.tar.xz
+md5=04fab47987ee9df63f808959577d153b
+deps=(glib libsigc++ perl meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D build-examples=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

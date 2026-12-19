@@ -1,0 +1,14 @@
+name=iniparser
+version=4.3.0
+url=https://gitlab.com/iniparser/iniparser/-/archive/v$version/iniparser-v$version.tar.gz
+sha256=7a339779ddb37fafbacbf73b176ce968ef9dc5146831b87aba80a18b68355ed4
+deps=(glibc cmake ninja)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D BUILD_SHARED_LIBS=ON -D BUILD_STATIC_LIBS=OFF -D BUILD_DOCS=OFF -D BUILD_TESTING=OFF -D BUILD_EXAMPLES=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

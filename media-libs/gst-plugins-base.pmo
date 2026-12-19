@@ -1,0 +1,15 @@
+name=gst-plugins-base
+version=1.28.10
+url=https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-$version.tar.xz
+md5=94b0f812465bec59eecb8d51b4136a35
+deps=(gstreamer alsa-lib libogg libvorbis opus pango gettext meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release --wrap-mode=nodownload \
+          -D auto_features=disabled -D app=enabled -D audioconvert=enabled -D audioresample=enabled -D playback=enabled -D typefind=enabled \
+          -D videoconvertscale=enabled -D volume=enabled -D alsa=enabled -D ogg=enabled -D vorbis=enabled -D opus=enabled -D pango=enabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

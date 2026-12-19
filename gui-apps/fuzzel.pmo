@@ -1,0 +1,18 @@
+# starts programs
+name=fuzzel
+version=1.15.1
+url=https://codeberg.org/dnkl/fuzzel/archive/$version.tar.gz
+sha256=c3ac956fc8dc1056d3db3a670efa2bbd9cb6be229f43fa3ca64d52f7445072af
+deps=(fcft tllist librsvg cairo pixman libpng libxkbcommon wayland wayland-protocols meson ninja pkgconf)
+
+prepare() {
+  # the manual pages need scdoc
+  sed -i "/subdir('doc')/d" meson.build
+}
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D enable-cairo=enabled -D png-backend=libpng -D svg-backend=librsvg
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

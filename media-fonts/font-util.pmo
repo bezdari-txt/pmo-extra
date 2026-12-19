@@ -1,0 +1,13 @@
+name=font-util
+version=1.4.2
+url=https://www.x.org/pub/individual/font/font-util-$version.tar.xz
+md5=42ea8cc91549e43e9251ccbd664e7864
+deps=(util-macros)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

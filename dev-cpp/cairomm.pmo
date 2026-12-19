@@ -1,0 +1,13 @@
+name=cairomm
+version=1.14.6
+url=https://www.cairographics.org/releases/cairomm-$version.tar.xz
+md5=634242bb797fb6e9d7cfae1a83474d11
+deps=(cairo libsigc++ meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D build-examples=false -D build-tests=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

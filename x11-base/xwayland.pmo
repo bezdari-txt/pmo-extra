@@ -1,0 +1,19 @@
+# old programs that only know X11 (steam, many games, some electron). hyprland starts it itself
+name=xwayland
+version=26.1.0
+url=https://www.x.org/pub/individual/xserver/xwayland-$version.tar.xz
+md5=80a2e79f05ed0ea016c20016b884f6f8
+deps=(libxcvt libxfont2 font-util xkbcomp xkeyboard-config pixman libxshmfence libxau libxdmcp xtrans xorgproto wayland wayland-protocols libepoxy mesa libdrm libei openssl meson ninja pkgconf)
+
+prepare() {
+  # the manual page belongs to the whole x server
+  sed -i '/install_man/,$d' meson.build
+}
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D xkb_output_dir=/var/lib/xkb -D sha1=libcrypto -D xvfb=false -D docs=false -D libdecor=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

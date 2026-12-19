@@ -1,0 +1,14 @@
+name=fmt
+version=12.2.1
+url=https://github.com/fmtlib/fmt/archive/$version/fmt-$version.tar.gz
+md5=c748294999bc47680c040b180693884f
+deps=(glibc gcc cmake ninja)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D BUILD_SHARED_LIBS=ON -D FMT_TEST=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

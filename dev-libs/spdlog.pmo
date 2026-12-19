@@ -1,0 +1,15 @@
+name=spdlog
+version=1.17.0
+url=https://github.com/gabime/spdlog/archive/v$version/spdlog-$version.tar.gz
+sha256=d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744
+deps=(fmt cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D SPDLOG_BUILD_SHARED=ON -D SPDLOG_FMT_EXTERNAL=ON \
+        -D SPDLOG_BUILD_EXAMPLE=OFF -D SPDLOG_BUILD_TESTS=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

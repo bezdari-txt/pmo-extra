@@ -1,0 +1,13 @@
+name=libsigc++
+version=2.12.1
+url=https://download.gnome.org/sources/libsigc++/2.12/libsigc++-$version.tar.xz
+sha256=a9dbee323351d109b7aee074a9cb89ca3e7bcf8ad8edef1851f4cf359bd50843
+deps=(glibc gcc meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D build-examples=false -D build-tests=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

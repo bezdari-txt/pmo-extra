@@ -1,0 +1,17 @@
+# the bar. without the tray, mpris and upower modules: their libraries are not here yet
+name=waybar
+version=0.16.0
+url=https://github.com/Alexays/Waybar/archive/$version/Waybar-$version.tar.gz
+sha256=ce74962053002c35e80f569298baebd6887088c80454d0ce9a2c9ca5e21e97c7
+deps=(gtkmm3 gtk-layer-shell jsoncpp fmt spdlog libinput libevdev libnl libpulse wireplumber libxkbcommon udev wayland wayland-protocols meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D libnl=enabled -D pulseaudio=enabled -D wireplumber=enabled -D libudev=enabled -D libinput=enabled -D libevdev=enabled \
+          -D systemd=disabled -D logind=disabled -D upower_glib=disabled -D mpris=disabled -D dbusmenu-gtk=disabled -D mpd=disabled \
+          -D jack=disabled -D cava=disabled -D gps=disabled -D sndio=disabled -D man-pages=disabled -D tests=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

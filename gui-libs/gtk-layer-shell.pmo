@@ -1,0 +1,14 @@
+name=gtk-layer-shell
+version=0.10.1
+url=https://github.com/wmww/gtk-layer-shell/archive/v$version/gtk-layer-shell-$version.tar.gz
+sha256=88c3a3e0a5300532f3d368d5df64838a87f1fb85273f22d41df0a6b8d0ec59c6
+deps=(gtk3 wayland meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D examples=false -D docs=false -D tests=false -D introspection=false -D vapi=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

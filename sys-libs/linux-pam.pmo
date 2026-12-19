@@ -1,0 +1,28 @@
+# password check for programs that cannot do it themselves, here only hyprlock.
+# login, doas and the rest stay without it
+name=linux-pam
+version=1.7.4
+url=https://github.com/linux-pam/linux-pam/releases/download/v$version/Linux-PAM-$version.tar.xz
+md5=f843d3ca996bf0a936fa52ff4537aef5
+deps=(glibc libxcrypt gettext flex bison meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D docs=disabled -D logind=disabled -D elogind=disabled -D selinux=disabled -D audit=disabled -D econf=disabled \
+          -D nis=disabled -D pam_userdb=disabled -D examples=false -D xtests=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+  chmod 4755 "$PKGDIR"/usr/sbin/unix_chkpwd
+  rm -rf "$PKGDIR"/usr/lib/systemd
+  # an ordinary password check for every program that asks
+  mkdir -p "$PKGDIR"/etc/pam.d
+  for f in other login; do cat > "$PKGDIR"/etc/pam.d/$f << "EOF"
+auth      required  pam_unix.so
+account   required  pam_unix.so
+password  required  pam_unix.so yescrypt shadow
+session   required  pam_unix.so
+EOF
+  done
+}

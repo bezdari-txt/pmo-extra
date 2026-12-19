@@ -1,0 +1,13 @@
+name=jsoncpp
+version=1.9.8
+url=https://github.com/open-source-parsers/jsoncpp/archive/$version/jsoncpp-$version.tar.gz
+sha256=51828cf3574281d2b79ec2a1c56a9e4c20cc1103711321ea96384cffb8d2d904
+deps=(glibc gcc meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D tests=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

@@ -1,0 +1,15 @@
+# locks the screen. the password is checked by linux-pam, /etc/pam.d/hyprlock
+name=hyprlock
+version=0.9.8
+url=https://github.com/hyprwm/hyprlock/archive/v$version/hyprlock-$version.tar.gz
+sha256=5b6be889bf4ee1ef4f2fd61d798ae3f40c01a220a92e3abbef8fa4f520ecfc23
+deps=(linux-pam sdbus-cpp hyprlang hyprutils hyprgraphics hyprwayland-scanner cairo pango mesa libdrm libxkbcommon wayland wayland-protocols cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

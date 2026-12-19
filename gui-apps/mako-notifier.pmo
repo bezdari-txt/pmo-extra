@@ -1,0 +1,15 @@
+# notifications. the name mako belongs to a python library here
+name=mako-notifier
+version=1.11.0
+url=https://github.com/emersion/mako/archive/v$version/mako-$version.tar.gz
+sha256=72d11d3fca20a3dfbca0107ff875eace479751be0cf2ddd1dd5bafa131ac7282
+deps=(basu cairo pango glib gdk-pixbuf wayland wayland-protocols meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D sd-bus-provider=basu -D icons=enabled -D man-pages=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

@@ -1,0 +1,14 @@
+name=hyprtoolkit
+version=0.8.0
+url=https://github.com/hyprwm/hyprtoolkit/archive/v$version/hyprtoolkit-$version.tar.gz
+sha256=9dc546ec22210bd0a3a3b4b0dff9418fd322ab63b9a8f6205e81fef302e1b8f3
+deps=(aquamarine hyprgraphics hyprlang hyprutils hyprwayland-scanner pixman libdrm mesa libxkbcommon pango cairo wayland wayland-protocols iniparser abseil-cpp cmake ninja pkgconf)
+
+build() {
+  cmake -B build -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr \
+        -D CMAKE_INSTALL_LIBDIR=lib -D CMAKE_SKIP_INSTALL_RPATH=ON -D DISABLE_TESTING=ON -D BUILD_TESTING=OFF
+  cmake --build build
+}
+package() {
+  DESTDIR="$PKGDIR" cmake --install build
+}

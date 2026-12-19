@@ -1,0 +1,13 @@
+name=libxfont2
+version=2.0.10
+url=https://www.x.org/pub/individual/lib/libXfont2-$version.tar.xz
+md5=dd4ccefbaa07e42671b9680e04e1be52
+deps=(freetype libfontenc xtrans xorgproto pkgconf)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --docdir=/usr/share/doc/libxfont2-$version --disable-devel-docs
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

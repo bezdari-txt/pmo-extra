@@ -16,7 +16,8 @@ package() {
   # without systemd somebody has to start the three of them
   cat > "$PKGDIR"/usr/bin/pipewire-session << "EOF"
 #!/bin/bash
-# starts the sound for this session. hyprland: exec-once = pipewire-session
+# starts the sound for this session. in hyprland.lua:
+#   hl.on("hyprland.start", function() hl.exec_cmd("pipewire-session") end)
 : "${XDG_RUNTIME_DIR:?is not set}"
 exec 9> "$XDG_RUNTIME_DIR/pipewire-session.lock"
 flock -n 9 || { echo "already running"; exit 0; }

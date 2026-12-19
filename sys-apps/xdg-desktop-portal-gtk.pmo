@@ -1,0 +1,15 @@
+# the window for choosing files
+name=xdg-desktop-portal-gtk
+version=1.15.3
+url=https://github.com/flatpak/xdg-desktop-portal-gtk/releases/download/$version/xdg-desktop-portal-gtk-$version.tar.xz
+md5=2d6e2ad2953c386a1db11618fa3803b0
+deps=(xdg-desktop-portal gtk3 gsettings-desktop-schemas gettext meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D wallpaper=disabled
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+  rm -rf "$PKGDIR"/usr/lib/systemd
+}
