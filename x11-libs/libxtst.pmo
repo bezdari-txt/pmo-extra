@@ -1,0 +1,13 @@
+name=libxtst
+version=1.2.6
+url=https://www.x.org/pub/individual/lib/libXtst-$version.tar.xz
+md5=2d483d8c441ae4de26329ca4e0cb414f
+deps=(libxi libxext)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --docdir=/usr/share/doc/libxtst-$version
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

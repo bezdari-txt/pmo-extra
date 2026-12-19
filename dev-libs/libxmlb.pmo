@@ -1,0 +1,14 @@
+name=libxmlb
+version=0.3.30
+url=https://github.com/hughsie/libxmlb/releases/download/$version/libxmlb-$version.tar.xz
+md5=1a9b4b01c8d92690b426c40098232e2a
+deps=(glib xz zstd meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D gtkdoc=false -D introspection=false -D tests=false -D stemmer=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

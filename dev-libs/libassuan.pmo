@@ -1,0 +1,13 @@
+name=libassuan
+version=3.0.2
+url=https://www.gnupg.org/ftp/gcrypt/libassuan/libassuan-$version.tar.bz2
+md5=c6f1bf4bd2aaa79cd1635dcc070ba51a
+deps=(libgpg-error)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

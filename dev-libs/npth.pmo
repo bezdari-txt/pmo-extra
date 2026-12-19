@@ -1,0 +1,13 @@
+name=npth
+version=1.8
+url=https://www.gnupg.org/ftp/gcrypt/npth/npth-$version.tar.bz2
+md5=cb4fc0402be5ba67544e499cb2c1a74d
+deps=(glibc)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

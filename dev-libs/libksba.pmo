@@ -1,0 +1,13 @@
+name=libksba
+version=1.9.2
+url=https://www.gnupg.org/ftp/gcrypt/libksba/libksba-$version.tar.bz2
+md5=171902db8a49eb0ee3bbea14ed356f5e
+deps=(libgpg-error)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

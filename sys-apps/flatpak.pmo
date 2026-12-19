@@ -1,0 +1,21 @@
+# programs from flathub, each in its own sandbox. no polkit here, so everyone installs for himself:
+#   flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+#   flatpak install --user flathub <program>
+# the kernel needs CONFIG_USER_NS, CONFIG_SECCOMP_FILTER and CONFIG_FUSE_FS
+name=flatpak
+version=1.19.4
+url=https://github.com/flatpak/flatpak/releases/download/$version/flatpak-$version.tar.xz
+md5=be998e0ae44f8e44c63cc67021c53c5c
+deps=(ostree appstream bubblewrap xdg-dbus-proxy json-glib gdk-pixbuf libseccomp gpgme curl libarchive libxml2 zstd libcap fuse3 libxau wayland wayland-protocols shared-mime-info pyparsing bison gettext meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D system_bubblewrap=/usr/bin/bwrap -D system_dbus_proxy=/usr/bin/xdg-dbus-proxy \
+          -D system_helper=disabled -D systemd=disabled -D malcontent=disabled -D dconf=disabled -D selinux_module=disabled \
+          -D gir=disabled -D api_docs=disabled -D docbook_docs=disabled -D man=disabled -D tests=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+  rm -r "$PKGDIR"/usr/lib/systemd
+}

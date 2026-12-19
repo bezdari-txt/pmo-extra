@@ -1,0 +1,13 @@
+name=libseccomp
+version=2.6.2
+url=https://github.com/seccomp/libseccomp/releases/download/v$version/libseccomp-$version.tar.gz
+md5=ec216c39239d6ae8680e7ae991411f9b
+deps=(glibc gperf)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

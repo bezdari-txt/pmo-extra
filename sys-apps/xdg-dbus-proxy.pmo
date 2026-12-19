@@ -1,0 +1,13 @@
+name=xdg-dbus-proxy
+version=0.1.9
+url=https://github.com/flatpak/xdg-dbus-proxy/releases/download/$version/xdg-dbus-proxy-$version.tar.xz
+md5=ce99fa3fe140e817d70be0fd45b3a2a3
+deps=(glib meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D man=disabled -D tests=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

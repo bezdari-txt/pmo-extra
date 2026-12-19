@@ -1,0 +1,14 @@
+name=json-glib
+version=1.10.8
+url=https://download.gnome.org/sources/json-glib/1.10/json-glib-$version.tar.xz
+md5=95c3d5dd56d4ada808480739889b75bc
+deps=(glib gettext meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D introspection=disabled -D documentation=disabled -D man=false -D tests=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

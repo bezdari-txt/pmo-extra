@@ -1,0 +1,18 @@
+# git for trees of files, flatpak keeps programs in it
+name=ostree
+version=2026.7
+url=https://github.com/ostreedev/ostree/releases/download/v$version/libostree-$version.tar.xz
+md5=bb6c3b480248ca52f658e24d42f43fc2
+deps=(glib curl openssl gpgme libarchive fuse3 e2fsprogs xz zlib util-linux bison)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static \
+                --with-curl --without-soup --without-soup3 --with-openssl --without-selinux --without-avahi \
+                --without-libsystemd --without-composefs --disable-man --disable-gtk-doc --disable-introspection \
+                --without-grub2-mkconfig-path
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+  rm -r "$PKGDIR"/etc/grub.d   # for systems that boot from ostree
+}

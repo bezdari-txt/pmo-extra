@@ -1,0 +1,18 @@
+# filesystems of ordinary programs. the kernel needs CONFIG_FUSE_FS
+name=fuse3
+version=3.18.3
+url=https://github.com/libfuse/libfuse/releases/download/fuse-$version/fuse-$version.tar.gz
+md5=da6ff6ced1b821fa606ad1fb2208bddc
+deps=(glibc meson ninja)
+
+prepare() {
+  sed -i '/^udev/,$ s/^/#/' util/meson.build
+}
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D examples=false -D tests=false -D initscriptdir=
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+  chmod 4755 "$PKGDIR"/usr/bin/fusermount3
+}

@@ -1,0 +1,13 @@
+name=libgpg-error
+version=1.62
+url=https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-$version.tar.bz2
+md5=0a24a2e703d1b8d5afe11a09fb06605d
+deps=(glibc)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

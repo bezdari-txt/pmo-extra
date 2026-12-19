@@ -1,0 +1,13 @@
+name=libfyaml
+version=0.9.6
+url=https://github.com/pantoniou/libfyaml/releases/download/v$version/libfyaml-$version.tar.gz
+md5=f6d3756a80cb1ff99714e510cf4ce13d
+deps=(glibc)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --without-libclang
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

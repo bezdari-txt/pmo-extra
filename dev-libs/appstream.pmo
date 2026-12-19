@@ -1,0 +1,20 @@
+# descriptions of programs, flatpak reads them
+name=appstream
+version=1.2.3
+url=https://www.freedesktop.org/software/appstream/releases/AppStream-$version.tar.xz
+md5=36ec35cd3438dcf12dbd6d720673b197
+deps=(glib curl libxml2 libxmlb libfyaml zstd gperf gettext meson ninja pkgconf)
+
+prepare() {
+  # a translated description of appstreamcli itself, the only thing that wants itstool
+  sed -i '/^metainfo_i18n/,/^)/d; /^test(.as-validate_metainfo.cli/,/^)/d' data/meson.build
+}
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D systemd=false -D stemming=false -D gir=false -D compose=false -D bash-completion=false \
+          -D apidocs=false -D docs=false -D install-docs=false -D man=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

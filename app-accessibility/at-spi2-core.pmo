@@ -1,0 +1,15 @@
+# atk and the accessibility bus, gtk does not build without them
+name=at-spi2-core
+version=2.62.2
+url=https://download.gnome.org/sources/at-spi2-core/2.62/at-spi2-core-$version.tar.xz
+md5=7b28808c842dd6bad3cbe3b4911bb5c7
+deps=(glib dbus libxml2 libx11 libxi libxtst gsettings-desktop-schemas gettext meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D gtk2_atk_adaptor=false -D introspection=disabled -D use_systemd=false -D default_bus=dbus-daemon -D dbus_daemon=/usr/bin/dbus-daemon
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

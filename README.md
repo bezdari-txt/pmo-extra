@@ -1,6 +1,6 @@
 # pmo-extra
 
-Programs for **PMO Linux** that are not needed by the base system: Hyprland, kitty, fish, Mesa, fonts
+Programs for **PMO Linux** that are not needed by the base system: Hyprland, kitty, Firefox, Flatpak, fish, Mesa, fonts
 and what they depend on. The base and `pmo` itself: https://github.com/bezdari-txt/pmo
 
     pmo repo add https://github.com/bezdari-txt/pmo-extra

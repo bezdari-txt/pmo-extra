@@ -1,0 +1,13 @@
+name=dbus-glib
+version=0.116
+url=https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-$version.tar.gz
+md5=acc5c17532414fcf3eb7056b9058a123
+deps=(dbus glib expat)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --disable-tests
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

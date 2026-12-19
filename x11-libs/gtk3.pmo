@@ -1,0 +1,19 @@
+# gtk 3, the windows of firefox and many others
+name=gtk3
+version=3.24.52
+url=https://download.gnome.org/sources/gtk/3.24/gtk-$version.tar.xz
+md5=4dfad1e56bf8ad25dfab58add17e7146
+deps=(at-spi2-core gdk-pixbuf libepoxy pango cairo fribidi fontconfig wayland wayland-protocols libxkbcommon libxcomposite libxcursor libxdamage libxi libxinerama libxrandr hicolor-icon-theme gettext meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release \
+          -D introspection=false -D man=false -D demos=false -D examples=false -D tests=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}
+post_install() {
+  gtk-query-immodules-3.0 --update-cache
+  glib-compile-schemas /usr/share/glib-2.0/schemas
+}

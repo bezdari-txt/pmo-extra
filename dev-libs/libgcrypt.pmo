@@ -1,0 +1,13 @@
+name=libgcrypt
+version=1.12.5
+url=https://www.gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-$version.tar.bz2
+md5=2678e91d8d495c4fdd9be1697869ab6e
+deps=(libgpg-error)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}

@@ -1,0 +1,14 @@
+# the folders programs put their icons into
+name=hicolor-icon-theme
+version=0.18
+url=https://icon-theme.freedesktop.org/releases/hicolor-icon-theme-$version.tar.xz
+md5=ef14f3af03bcde9ed134aad626bdbaad
+deps=(meson ninja)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}

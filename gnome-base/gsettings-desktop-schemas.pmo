@@ -1,0 +1,19 @@
+name=gsettings-desktop-schemas
+version=51.0
+url=https://download.gnome.org/sources/gsettings-desktop-schemas/51/gsettings-desktop-schemas-$version.tar.xz
+md5=c584e8600587ff5999c5aaf763c5f2d8
+deps=(glib gettext meson ninja pkgconf)
+
+prepare() {
+  sed -i -r 's:"(/system):"/org/gnome\1:g' schemas/*.in
+}
+build() {
+  meson setup build --prefix=/usr --buildtype=release -D introspection=false
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}
+post_install() {
+  glib-compile-schemas /usr/share/glib-2.0/schemas
+}

@@ -1,0 +1,8 @@
+name=pyparsing
+version=3.3.4
+url=https://files.pythonhosted.org/packages/source/p/pyparsing/pyparsing-$version.tar.gz
+sha256=dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260
+deps=(python flit-core wheel)
+
+build() { pip3 wheel -w dist --no-build-isolation --no-deps --no-cache-dir $PWD; }
+package() { pip3 install --ignore-installed --no-deps --root="$PKGDIR" --no-index --find-links dist pyparsing; }

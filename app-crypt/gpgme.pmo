@@ -1,0 +1,13 @@
+name=gpgme
+version=2.3.1
+url=https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-$version.tar.bz2
+md5=86da914b261ad00766c62b36d0c585c5
+deps=(libassuan libgpg-error gnupg)
+
+build() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static
+  make
+}
+package() {
+  make DESTDIR="$PKGDIR" install
+}
