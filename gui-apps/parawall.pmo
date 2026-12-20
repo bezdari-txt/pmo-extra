@@ -1,0 +1,15 @@
+# wallpaper for hyprland that moves after the cursor. settings: ~/.config/parawall/config.toml,
+# an example is in /usr/share/parawall/config.example.toml
+name=parawall
+version=1.1.0
+url=https://github.com/bezdari-txt/parawall/archive/v$version/parawall-$version.tar.gz
+sha256=f22dba5a9566625d7c4d16c207e55ee30b79fa2f1ff6ace2416dbf0e1baf32f4
+deps=(wayland mesa wayland-protocols meson ninja pkgconf)
+
+build() {
+  meson setup build --prefix=/usr --buildtype=release
+  ninja -C build
+}
+package() {
+  DESTDIR="$PKGDIR" ninja -C build install
+}
